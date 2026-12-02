@@ -87,7 +87,7 @@ time.
 ### Android
 
 You can restore your licenses from your Mixing Station account or the app store used for the
-purchase (`Google Play`, `Amazon`, ect)
+purchase (`Google Play`, `Amazon`, etc.)
 
 > Important: When you previously migrated your license it can only be
 > restored using your Mixing Station account!
