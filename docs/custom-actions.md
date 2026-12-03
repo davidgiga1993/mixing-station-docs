@@ -1,6 +1,6 @@
 # Actions
 
-Actions are used to assign parameters to custom UI elements or midi controls.
+Actions are used to assign parameters to custom UI elements or midi controllers.
 
 They defined how and what parameter should be controlled.
 
@@ -21,39 +21,38 @@ Color", ...).
 As the name implies, the actions in those slots are executed on "Click", "Long Click" or provide a color
 to the button.
 
-All actions in the same row belong to the same group called "Action Layer".
-
-An "Action Layer" can be used to quickly change what actions are "Active". This will be handled in more detail below.
+The small green `On` indicator shows you if an action is enabled or disabled. Disabled actions are ignored. This is important when building multi-function buttons/knobs.
 
 ## Action settings
 
-When editing an action, you'll see the following view
+When editing an action, you'll see the following:
 ![action settings](img/actions/action-settings.png)
 
-In the top section you can change the action type and general config, while
-in the bottom section you configure the settings for the currently selected `Action Type`.
+The top row contains all general action settings, while the bottom shows the settings
+for the currently selected `Action Type`.
 
 This usually means the bottom section defines the exact parameter that will be controlled.
 
 > It's important to note that only actions and parameters compatible to the current UI/Midi control will be shown!
 > This means you can't for example assign "Mute" to a Midi Fader, or the "Fader" parameter to a button.
 
-### "Active" Button
+### State
 
-Defines if this action is currently active. This is useful if you want to have a single button/knob to control
+The `Active` button can be used to enable/disable an action. This is useful if you want to have a single button/knob to control
 different things. Disabling an action means it won't do anything anymore. It's usually used in conjunction with
 the `Midi actions` (see below).
 
-### "Invert" Button
+### Tag
 
-When enabled, the values of the action will be inverted. This might be useful if you want an `on` instead of `mute`
-button.
+Each action can have a tag associated to them. This is used to build multi-function knobs/buttons.
+For example if a knob should control pan and when pressing a button it should change to gain.
+See [Midi Example](midi.md#example-multi-function-knob) for a concrete example how to use this functionality.
 
-### Feedback mode
+### Label Override
 
-This is only available for actions which refer to on/off values. If defines under which conditions the action should
-notify the UI element/midi control about value changes. Changing this value might only be required for very specific use
-cases.
+An action provides various text elements that can be displayed in the UI. One of them is the `[label]` element which provides
+a short description of the action. Sometimes you want to modify that text to show something else instead. In that case you can
+enter text here that should be used as `[label]`.
 
 ### Color
 
@@ -68,30 +67,45 @@ The color emitted by an action can be consumed multiple ways:
 - Midi devices supporting color
 - UI elements in custom layouts
 
+### Invert
+
+When enabled, the values of the action will be inverted. This might be useful if you want an `on` instead of `mute`
+button.
+
+### Value mode
+
+This is only available for actions which refer to on/off values. It defines how an action should change the value
+
+| Mode       | Description                                                                                                                      |
+|------------|----------------------------------------------------------------------------------------------------------------------------------|
+| On+Off     | Default, the action set the assigned value to on and off                                                                         |
+| On only    | The action only sets the value to on if the action receives an `on` event. For example if a button is pressed that is disabled   |
+| Off only   | The action only sets the value to off if the action receives an `off` event. For example if an button is pressed that is enabled |
+| Always on  | The action only sets the value to on                                                                                             |
+| Always off | The action only sets the value to off                                                                                            |
+| Readonly   | The action doesn't set any value                                                                                                 |
+
 ## Action type
 
 ![action types](img/actions/action-types.png)
 
 Depending on the mixer model, more or less action types are available.
 
-The following describes all action types available:
+The following describes the most common action types:
 
 ### App actions
 
-App actions change app related parameters or provide access to data like the current time.
-Here are some examples of the use cases for app actions:
+The "App actions" category contains actions that change anything that is app-internal such as:
 
-- Change selected channel/peq band/layer/sends on fader
-- Change mute/fine fader mode
-- Open another view or layout
 - Current date/time
+- Change selected channel/peq band/layer/sends on fader
+- Change mute-enable/fine fader mode
+- Trigger macros
+- Gain assist
+- Open view/layout
 
-#### Open view / open layout
-
-These actions open another view/layout.
-
-**Note:** If you have multiple actions assigned no other actions in the list will be executed after this action.
-If you want for example change a layer and open a view with one button press place the "open view" action last.
+> If you're using "Open view" or "Open Layout" and have other actions assigned after those, they won't be executed.
+> If you want for example change a layer and open a view with one button press place the "open view" action last.
 
 ### Channel actions
 
@@ -103,33 +117,38 @@ Channel actions change parameters related to a channel (for example a mute butto
 - Fixed channel: Parameter of a fixed channel
 - Fixed layer: Parameter of a channel in a fixed layer
 
-The `Use SoF` button changes how the value should behave in regard to the currently selected sends on fader mix:
+The `Follow SoF` setting changes how the value should behave in regard to the currently selected sends on fader mix:
 When activated, the `Fader`, `Pan`, and `On` values will be affected by sends on fader. When disabled, these values will
 always affect the main mix only.
+
+For Fixed/current layer actions: If `Ignore layer size` is enabled the layer bounds are ignored. For example: Your layer has 4 channels, but you're using "Current Layer -> Offset 5" as value
+the action would take the channels from the next layer automatically.
 
 ### Console actions
 
 Console actions provide access to mixer parameters other than channels.
 Depending on the mixer model, more or less parameters might be available:
 
-- Audio player access (if supported by the mixer)
+- Audio player (on desks where supported)
 - Automix
 - Clear solo
 - FX parameters
 - Mutegroups
 - Monitor settings
-- Routing
-- Show control
+- Console preferences
+- Show control (load scenes, next scene, ...)
 - Talkback
+- Signal generator
+- SoftKeys (on desks where supported)
 
 ### Modifiers
 
-Modifier actions allow you to change how a value gets updated. For example:
+Modifier actions allow you to change how a value gets updated. You can also use buttons to change numerical values.
 
-- Set a value to a fixed number
-- Relative increment/decrement
-- Fade between values
-- Make a button flash when enabled
+- Combine: Combines multiple actions into one, used to change the behavior when a button should light up when using multiple actions at the same time.
+- Flash: Make a button flash
+- Set value: Set a value either relative or absolute. Does have fade times as well.
+- Toggle value: Toggles through a value for example PEQ band type or channel color
 
 Modifier actions can only be assigned to buttons.
 
@@ -143,57 +162,26 @@ In `Relative` and `Inc/Decrement` mode you can also use percentages as input val
 
 Some examples can be found in the [use-cases](use-cases/set-value.md) section.
 
-#### Toggle value
+### MS Presets / Scenes
 
-Toggles through all possible values. This can be used to use a single button to toggle through enumerated values, for
-example
-PEQ band types or channel colors.
+These actions allow you to recall app-internal presets with a single button:
+
+- MS Scenes
+- MS FX Preset
+- MS Channel Preset
+- MS Routing Preset
 
 ### Midi actions
 
-These actions allow you to change the `Active` state of actions assigned to midi controls, or send our midi values.
+The "Midi" action category contains all actions that are used in combination with a Midi controller.
 
-Therefore, those are only relevant for midi devices.
+They allow you to: 
 
-Since these actions might be more complex to understand, they will be explained in the following in more detail:
+- Change the functionality of knobs/faders by pressing a button
+- Send/Receive arbitrary midi values
+- Scroll through channels
 
-#### Action Enable
-
-This actions changes the `Active` state of another action assigned to a midi control.
-
-Example:
-Assuming you want to have a midi knob which should act either as pan or as gain knob and switching between those two
-modes should be done using another button.
-
-To archive this you would first assign both actions to your knob, but only keep one action active
-
-1. CH Pan [Active]
-2. CH Gain [Non-Active]
-
-In order to switch between those two actions, you now would assign the `Action Enable` action to a button
-and configure it to swap to the `CH Gain` action:
-
-![action swap example](img/actions/action-swap-example.png)
-
-Pressing the button would now change the midi knob between Pan or Gain.
-
-#### Action Layer
-
-Same as the `Action Enable` action, but changes the action of multiple midi controls at the same time.
-This can be used for example to swap the actions all knobs, faders, etc.
-
-The `Control name (prefix)` field defines what midi controls should be changed. All controls having
-the same prefix in their name will be changed.
-
-Using the same example from above:
-Assuming our midi knobs are all called `Knob-1`, `Knob-2`, ... in mixing station, we can now enter
-`Knob-` as prefix in the text field, and select `Action 1` to swap the active action of all knobs to the 2. action.
-
-![batch action swap example](img/actions/batch-action-swap-example.png)
-
-You can also use the `Toggle through all` option which will toggle through the active actions of the matching midi
-controls
-instead of enabling a fixed position.
+Since these actions are a bit more complex to understand, they will be explained in the following in more detail:
 
 #### Send/Receive
 
@@ -210,7 +198,57 @@ Assuming you want to create a button that sends out a Midi "Note On 5" event whe
 3. Add a button to your custom layout, assign the `Midi->Send/Receive` action to it
 4. Select the previously created midi control for this action
 
+#### Action Enable by Tag
+
+This action allows you to change what another midi control (button/fader/knob) is doing.
+
+It enables all actions on your midi device that have the given tag associated, and deactivates all others.
+If a midi control doesn't have any action that use the given tag, nothing will be changed.
+
+For example:
+
+- Button: Action Enable by Tag: "Gain"
+- Knob 1: Two actions:
+  - Current channel -> Pan, Tag set to "Pan" 
+  - Current channel -> Gain, Tag set to "Gain"
+
+When pressing the button, Knob 1 will enable the action tagged "Gain" and disable the action "Pan".
+
+A more detailed example can be found in [the midi section](midi.md#example-multi-function-knob).
+
+#### Action Enable
+
+> This action is deprecated and should not be used anymore
+
+This actions changes the `Active` state of another action assigned to a midi control.
+
+Same as "Action Enable by Tag" but only enables a specific action.
+
+
+#### Action Layer
+
+> This action is deprecated and should not be used anymore
+
+Same as the `Action Enable by Tag` action, but instead of enabling by tag it
+enables all actions that are in the same row (action layer).
+
+The `Control name (prefix)` field defines what midi controls should be changed. All controls having
+the same prefix in their name will be changed.
+
+Using the same example from above:
+Assuming our midi knobs are all called `Knob-1`, `Knob-2`, ... in mixing station, we can now enter
+`Knob-` as prefix in the text field, and select `Action 1` to swap the active action of all knobs to the 2. action.
+
+![batch action swap example](img/actions/batch-action-swap-example.png)
+
+You can also use the `Toggle through all` option which will toggle through the active actions of the matching midi
+controls
+instead of enabling a fixed position.
+
+
 #### Dummy
+
+> This action is deprecated and should not be used anymore
 
 This action does nothing. It can be used to fill up an action layer in conjunction with the `Action Layer` action.
 
@@ -231,7 +269,7 @@ You can use this action to scroll inside the current layer to access all 12 chan
 ## Label tags
 
 It is possible to use dynamic text as a label for UI items.
-To do so, use one of the following tags:
+To do so, use one of the following label tags:
 
 | Tag            | Action               | Description                                 |
 |----------------|----------------------|---------------------------------------------|

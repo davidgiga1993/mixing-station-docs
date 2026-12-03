@@ -206,3 +206,19 @@ A button has multiple actions slots available.
 - Multiplier: Sets the sensitivity of one increment/decrement step
 - Inc value: Midi value for a single increment
 - Dec value:  Midi value for a single decrement
+
+
+
+## Example: Multi-function knob
+
+This example shows you how to build a midi knob that controls pan and gain where a button toggles between the 2.
+
+1. Create a midi knob (or fader)
+2. Assign `Current channel->Main->Pan` and `Current channel->Headamp->Gain` to it, using the tags `pan` and `gain` for those actions:
+
+   ![Knob assignments](img/midi/midi-multi-knob1.png)
+3. Create a midi button
+4. Assign the `Midi->Action Enable by Tag->gain` action
+   
+   ![Button assignment](img/midi/midi-multi-button.png)
+5. The button will now change what the knob is controlling, either Pan or Gain.
