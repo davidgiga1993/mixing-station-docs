@@ -75,6 +75,7 @@ nav:
   - FAQ: faq.md
   - Mixer specifics:
       - Allen & Heath:
+          - Avantis: mixers/ah/avantis.md
           - dLive: mixers/ah/dlive.md
           - SQ: mixers/ah/sq.md
           - Qu: mixers/ah/qu.md

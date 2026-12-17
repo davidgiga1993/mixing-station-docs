@@ -34,8 +34,8 @@ When SuperRack is controlled by a ProLink client it will automatically lock the 
 - Snapshot control
 - Tap delay
 
-Those controls will be added to mixing station in a future update so you will still be able to save snapshots 
-without having to turn off the SuperRack integration in Mixing Station first.
+Those controls are available in mixing station so you will still be able to manage snapshots, just via the App 
+instead of SuperRack directly.
 
 ## Open Racks
 
@@ -50,6 +50,8 @@ To make SuperRack follow the selection on your mixer:
 1. Go into the [app settings](../settings/app.md)
 2. In the `Mixer` section enable "Follow ch select" (if supported by your desk)
 3. If this option isn't available, use "Ch select follow solo" and use the PAFL/solo button on your desk
+
+> On Avantis and dLive you can use the `Ch select follow RTA source` option. See [dlive](../mixers/ah/dlive.md) for more.
 
 ## Recall Snapshot
 

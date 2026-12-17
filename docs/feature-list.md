@@ -5,7 +5,7 @@
 The app is available for three different platforms:
 
 - **[iOS](platforms/ios.md)**
-- **[Android](platforms/android.md)** 
+- **[Android](platforms/android.md)**
 - **[Desktop](platforms/desktop.md)** (Win,MacOS,Linux)
 
 ### Licensing
@@ -16,9 +16,11 @@ For licensing information, please refer to the [licensing page](license/overview
 
 The following table lists all compatible mixer models, and their supported firmware versions.
 
-{notes:17:iLive}Secondary mixracks and surface routing are not supported
-{notes:3:Si}See [HiQNet guide / limitations](mixers/soundcraft/hiqnet.md)
-{notes:8:Vi}See [HiQNet guide / limitations](mixers/soundcraft/hiqnet.md) and [VI details](mixers/soundcraft/vi.md)
+{notes:10:Avantis} See [Avantis](mixers/ah/avantis.md)
+{notes:11:dLive} See [dLive](mixers/ah/dlive.md)
+{notes:17:iLive} Secondary mixracks and surface routing are not supported
+{notes:3:Si} See [HiQNet guide / limitations](mixers/soundcraft/hiqnet.md)
+{notes:8:Vi} See [HiQNet guide / limitations](mixers/soundcraft/hiqnet.md) and [VI details](mixers/soundcraft/vi.md)
 {notes:19:SL3} See [SL3](mixers/presonus/sl3.md)
 {notes:14:DM3} See [DM3/DM5/DM7](mixers/yamaha/dm.md)
 {notes:29:DM5} See [DM3/DM5/DM7](mixers/yamaha/dm.md)
